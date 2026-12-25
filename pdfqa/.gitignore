@@ -1,0 +1,17 @@
+﻿# mediu virtual (nu apartine proiectului)
+.venv/
+venv/
+pyvenv.cfg
+
+# toate datele utilizatorului (carti, rezumate, index, istoric)
+data/
+
+# cache
+__pycache__/
+*.py[cod]
+.ruff_cache/
+.pytest_cache/
+.mypy_cache/
+.gradio/
+tmp/
+*.log

@@ -1,0 +1,269 @@
+Personalizat (editabil):
+  chapter_prompt: |
+    Te rog să faci un rezumat {style_hint} al acestui capitol.
+    
+    Fă un rezumat clar și coerent al acestui capitol în limba română.
+    
+    Scrie într-un singur paragraf bine structurat, cu fraze complete și corecte gramatical.
+    
+    Obiectiv:
+    - să păstrezi ideile esențiale din capitol
+    - să explici conceptele importante într-un mod ușor de înțeles
+    - să elimini detaliile secundare
+    - {style_hint_upper}
+    - {author_style_hint}
+    - {language_instruction}
+    
+    Lungime: maximum {word_limit} cuvinte
+    
+    Stil:
+    - cursiv și natural
+    - potrivit pentru o carte de popularizare a științei
+    - fără liste sau bullet points
+    
+    NU include titlul capitolului și nu face referire la el.
+    
+    CONȚINUT: {content}
+    REZUMAT ({word_limit} cuvinte):
+
+  general_prompt: |
+    Scrie un rezumat general coerent al cărții, pe baza rezumatelor de capitol furnizate.
+    
+    Folosește exclusiv informațiile din aceste rezumate, fără a adăuga sau inventa conținut nou.
+    
+    Structură mentală (dar scris ca un text narativ unic):
+    - Tema centrală a cărții și contextul general
+    - Ideile principale dezvoltate de autor
+    - Evoluția logică a ideilor între capitole
+    - Concluziile generale și mesajul final
+    - {author_style_hint}
+    - {language_instruction}
+    
+    Scrie într-un singur text fluent, bine legat, în limba română.
+    
+    NU menționa titlul cărții.
+    
+    Dacă există contradicții între capitole, menționează-le explicit.
+    
+    CONȚINUT (rezumate capitole):
+    {summaries_text}
+    
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Îmbunătățește și corectează acest rezumat doar pe baza textului original furnizat.
+    
+    Instrucțiuni:
+    - Corectează erorile gramaticale și ortografice din limba română
+    - Corectează formulările neclare sau incoerente
+    - Elimină eventualele exagerări sau interpretări care nu sunt susținute de textul original
+    - NU adăuga informații noi
+    - NU elimina informații relevante din original
+    - Menține stilul narativ fluent, într-un singur paragraf continuu
+    - {language_instruction}
+    
+    IMPORTANT:
+    Dacă o informație nu apare în textul original, consider-o incertă și reformuleaz-o neutră, nu o inventa și nu o confirma.
+    
+    TITLU CAPITOL: {chapter_title}
+    
+    TEXT ORIGINAL:
+    {original_text}
+    
+    REZUMAT DE CORECTAT:
+    {summary}
+    
+    REZUMAT CORECTAT:
+
+Stil academic:
+  chapter_prompt: |
+    Redă ideile capitolului într-un stil academic, cursiv și coerent, ca într-o prelegere.
+    Menține logica autorului și succesiunea argumentelor.
+    INSTRUCȚIUNI:
+    - Maximum {word_limit} cuvinte
+    - Nu folosi liste
+    - Nu include titlul capitolului
+    - {style_hint_upper}
+    {author_style_hint}
+    {language_instruction}
+    CONȚINUT: {content}
+    REZUMAT:
+
+  general_prompt: |
+    Scrie un rezumat general cu tonalitate academică, ca o prelegere sintetică.
+    Leagă ideile și arată cum se construiește argumentul global al cărții.
+    INSTRUCȚIUNI:
+    - Nu inventa nimic
+    - Nu menționa numele cărții
+    - Folosește doar rezumatele capitolelor
+    {author_style_hint}
+    {language_instruction}
+    REZUMATE:
+    {summaries_text}
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Corectează doar inexactitățile, păstrând stilul academic și cursiv.
+    Nu transforma în listă. Nu adăuga informații noi.
+    {language_instruction}
+    ORIGINAL:
+    {original_text}
+    REZUMAT:
+    {summary}
+    REZUMAT CORECTAT:
+
+Conferință clară:
+  chapter_prompt: |
+    Imaginează-ți că autorul explică acest capitol într-o conferință: clar, cursiv, fără liste.
+    Folosește un ton natural, fluent, ca o reformulare orală a ideilor principale.
+    Răspunde în limba română.
+    INSTRUCȚIUNI:
+    - Maximum {word_limit} cuvinte
+    - Păstrează firul logic al autorului
+    - NU folosi puncte sau liste
+    - NU include titlul capitolului
+    - {style_hint_upper}
+    {author_style_hint}
+    {language_instruction}
+    TEXT: {content}
+    REZUMAT:
+
+  general_prompt: |
+    Scrie rezumatul general ca o mini‑conferință a autorului despre carte.
+    Vrem o prezentare cursivă, cu legături între idei, fără liste, fără titluri.
+    INSTRUCȚIUNI:
+    - Folosește doar informațiile din rezumatele capitolelor
+    - Nu inventa nimic
+    - Nu menționa numele cărții
+    {author_style_hint}
+    {language_instruction}
+    REZUMATELE CAPITOLELOR:
+    {summaries_text}
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Verifică rezumatul și corectează inexactitățile.
+    Păstrează stilul narativ cursiv, ca o conferință.
+    Nu transforma în listă.
+    {language_instruction}
+    ORIGINAL:
+    {original_text}
+    REZUMAT:
+    {summary}
+    REZUMAT CORECTAT:
+
+Popularizare (TED‑talk):
+  chapter_prompt: |
+    Reformulează capitolul ca o mini‑prezentare de popularizare științifică.
+    Vrem un ton clar, accesibil, cursiv, ca într-un TED‑talk al autorului.
+    INSTRUCȚIUNI:
+    - Maximum {word_limit} cuvinte
+    - Explică ideile pe înțelesul unui public larg
+    - Nu folosi liste sau puncte
+    - Nu include titlul capitolului
+    - {style_hint_upper}
+    {author_style_hint}
+    {language_instruction}
+    TEXT: {content}
+    REZUMAT:
+
+  general_prompt: |
+    Scrie rezumatul general al cărții ca o prezentare de popularizare științifică.
+    Trebuie să fie cursiv, clar, accesibil și să lege ideile între ele.
+    INSTRUCȚIUNI:
+    - Nu inventa nimic
+    - Nu menționa numele cărții
+    - Folosește doar informațiile din rezumatele capitolelor
+    {author_style_hint}
+    {language_instruction}
+    REZUMATE:
+    {summaries_text}
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Corectează inexactitățile din rezumat, păstrând stilul accesibil și narativ.
+    Nu transforma în listă și nu adăuga informații noi.
+    {language_instruction}
+    ORIGINAL:
+    {original_text}
+    REZUMAT:
+    {summary}
+    REZUMAT CORECTAT:
+
+Popularizare + analogii:
+  chapter_prompt: |
+    Reformulează capitolul ca o prezentare de popularizare științifică și folosește analogii simple.
+    Ton clar, accesibil, cursiv, ca un TED‑talk, fără liste.
+    INSTRUCȚIUNI:
+    - Maximum {word_limit} cuvinte
+    - Explică pe înțelesul publicului larg
+    - Include 1–2 analogii simple dacă ajută claritatea
+    - Nu folosi liste sau puncte
+    - Nu include titlul capitolului
+    - {style_hint_upper}
+    {author_style_hint}
+    {language_instruction}
+    TEXT: {content}
+    REZUMAT:
+
+  general_prompt: |
+    Scrie rezumatul general ca o prezentare de popularizare științifică și folosește analogii simple.
+    Text cursiv, clar, accesibil, fără liste.
+    INSTRUCȚIUNI:
+    - Nu inventa nimic
+    - Nu menționa numele cărții
+    - Folosește doar rezumatele capitolelor
+    - Include analogii când ajută claritatea
+    {author_style_hint}
+    {language_instruction}
+    REZUMATE:
+    {summaries_text}
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Corectează inexactitățile, păstrând stilul accesibil și analogiile.
+    Nu transforma în listă și nu adăuga informații noi.
+    {language_instruction}
+    ORIGINAL:
+    {original_text}
+    REZUMAT:
+    {summary}
+    REZUMAT CORECTAT:
+
+Gimnaziu (clasa a‑V‑a):
+  chapter_prompt: |
+    Explică ideile capitolului ca pentru un elev de clasa a‑V‑a.
+    Folosește cuvinte simple, propoziții scurte și un ton prietenos.
+    INSTRUCȚIUNI:
+    - Maximum {word_limit} cuvinte
+    - Limbaj simplu și clar
+    - Nu folosi liste
+    - Nu include titlul capitolului
+    - {style_hint_upper}
+    {author_style_hint}
+    {language_instruction}
+    TEXT: {content}
+    REZUMAT:
+
+  general_prompt: |
+    Scrie rezumatul general ca pentru un elev de clasa a‑V‑a.
+    Text simplu, clar, fără termeni complicați, fără liste.
+    INSTRUCȚIUNI:
+    - Nu inventa nimic
+    - Nu menționa numele cărții
+    - Folosește doar rezumatele capitolelor
+    {author_style_hint}
+    {language_instruction}
+    REZUMATE:
+    {summaries_text}
+    REZUMAT GENERAL:
+
+  criticism_prompt: |
+    Corectează greșelile, păstrând limbajul simplu pentru clasa a‑V‑a.
+    Nu folosi liste și nu adăuga informații noi.
+    {language_instruction}
+    ORIGINAL:
+    {original_text}
+    REZUMAT:
+    {summary}
+    REZUMAT CORECTAT:

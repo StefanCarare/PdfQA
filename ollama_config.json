@@ -1,0 +1,13 @@
+{
+  "models": [
+    {
+      "title": "Ollama DeepSeek",
+      "provider": "ollama",
+      "model": "deepseek-coder-v2"
+    }
+  ],
+  "tabAutocompleteModel": {
+    "provider": "ollama",
+    "model": "deepseek-coder-v2"
+  }
+}
